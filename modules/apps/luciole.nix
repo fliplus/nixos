@@ -1,12 +1,27 @@
 { inputs, ... }:
 {
-  flake.nixosModules.core = {
-    imports = [ inputs.luciole.nixosModules.default ];
+  flake.nixosModules.core =
+    { config, ... }:
+    let
+      inherit (config.preferences.system) user;
+    in
+    {
+      imports = [ inputs.luciole.nixosModules.default ];
 
-    programs.luciole.enable = true;
+      programs.luciole.enable = true;
 
-    xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
+      hjem.extraModules = [ inputs.luciole.hjemModules.default ];
 
-    preferences.binds."Mod+X".command = "luciole";
-  };
+      hjem.users.${user}.programs.luciole = {
+        enable = true;
+
+        settings = {
+          browser.corner_radius_scale = 0.75;
+        };
+      };
+
+      xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
+
+      preferences.binds."Mod+X".command = "luciole";
+    };
 }
