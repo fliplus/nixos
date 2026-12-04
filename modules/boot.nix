@@ -9,19 +9,24 @@
             canTouchEfiVariables = true;
             efiSysMountPoint = "/boot";
           };
-          grub = {
-            enable = true;
-            device = "nodev";
-            efiSupport = true;
-            useOSProber = true;
 
-            theme = pkgs.fetchFromGitHub {
-              owner = "Jacksaur";
-              repo = "CRT-Amber-GRUB-Theme";
-              rev = "master";
-              hash = "sha256-ATm0b9e3Qcv42E5CQYB7Umc8NpWw90QdjJmArOKbmaY=";
-            };
+          limine = {
+            enable = true;
+
+            maxGenerations = 10;
+
+            style.wallpapers = [ ];
+
+            extraConfig = ''
+              remember_last_entry: yes
+            '';
+
+            extraInstallCommands = ''
+              ${lib.getExe pkgs.gnused} -i 's|^/+NixOS generations|/NixOS generations|' \
+                ${config.boot.loader.efi.efiSysMountPoint}/limine/limine.conf
+            '';
           };
+
           timeout = null;
         };
 
@@ -37,8 +42,7 @@
           "rd.systemd.show_status=auto"
         ]
         ++ lib.forEach config.preferences.monitors (
-          monitor:
-          "video=${monitor.name}:${monitor.resolution}@${toString monitor.refreshRate}"
+          monitor: "video=${monitor.name}:${monitor.resolution}@${toString monitor.refreshRate}"
         );
 
         zfs.package = pkgs.zfs_cachyos;

@@ -19,7 +19,11 @@
       }
     ];
 
-    boot.kernelModules = [ "amdgpu" ];
+    boot.loader.limine.extraEntries = ''
+      /Windows
+        protocol: efi
+        path: uuid(8ad6f80d-4156-44f6-8104-4ffb40963ed6):/EFI/Microsoft/Boot/bootmgfw.efi
+    '';
 
     environment.etc."libinput/local-overrides.quirks".text = ''
       [Never Debounce]

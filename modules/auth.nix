@@ -26,7 +26,7 @@
           cursor.size = 24;
 
           output.refresh_rate = lib.concatMapStringsSep "; " (
-            m: "${m.name}:${toString m.refreshRate}"
+            monitor: "${monitor.name}:${toString monitor.refreshRate}"
           ) config.preferences.monitors;
         };
       };
@@ -35,6 +35,8 @@
         inherit user;
         command = "${config.programs.umbriel.package}/bin/start-umbriel";
       };
+
+      systemd.services.greetd.serviceConfig.Type = lib.mkForce "simple";
 
       preferences.persist = {
         root.directories = [ "/var/lib/noctalia-greeter" ];
