@@ -60,7 +60,10 @@
 
           input.touchpad.natural_scroll = true;
 
-          appearance.border_width = 1;
+          appearance = {
+            border_width = 1;
+            blur.client_requests = false;
+          };
 
           layout.gap = 4;
 
