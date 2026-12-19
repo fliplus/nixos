@@ -18,8 +18,8 @@
     in
     {
       environment.systemPackages = with pkgs; [
-        jetbrains.idea
-        jetbrains.ruby-mine
+        intellij-idea
+        ruby-mine
 
         jdks."25"
       ];

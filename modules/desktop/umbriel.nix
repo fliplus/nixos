@@ -189,8 +189,8 @@
           }
           // lib.mergeAttrsList (
             map (ws: {
-              "Mod+${ws}" = "workspace-switch ${ws}";
-              "Mod+Shift+${ws}" = "window-move-to-workspace ${ws}";
+              "Mod+${ws}" = "workspace-switch --index ${ws}";
+              "Mod+Shift+${ws}" = "window-move-to-workspace --index ${ws}";
             }) (map toString (lib.range 1 9))
           )
           // lib.mapAttrs (_: bind: {
