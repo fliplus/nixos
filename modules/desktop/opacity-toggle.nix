@@ -24,9 +24,11 @@
         if [ -e noctalia/opacity.toml ]; then
           rm noctalia/opacity.toml
           rm ghostty/opacity
+          rm -f equibop/themes/discord-mica.css
         else
           cat ${noctalia} > noctalia/opacity.toml
           cat ${ghostty} > ghostty/opacity
+          ln -sf ~/.cache/noctalia/discord-mica.css equibop/themes/discord-mica.css
         fi
 
         pkill -USR2 ghostty

@@ -1,0 +1,16 @@
+/**
+ * @name Discord Mica
+ * @author Coolkie
+ * @version 1.0.1
+ * @description A fork of 'Discord Mica' for Noctalia Shell
+ * @source https://github.com/PL7963/Discord-Mica/blob/main/src/main.css
+ * @website http://github.com/PL7963/
+ * @invite mh5Tzm43m9
+ */
+
+@import url("https://raw.githubusercontent.com/PL7963/Discord-Mica/refs/heads/main/src/main.css");
+
+:root {
+  --dark-bg: {{ colors.background.default.rgba | set_alpha 0.80 }};
+  --light-bg: {{ colors.background.default.rgba | set_alpha 0.80 }};
+}
