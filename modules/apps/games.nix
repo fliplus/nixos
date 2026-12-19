@@ -19,6 +19,8 @@
       programs.gamemode.enable = true;
       programs.gamescope.enable = true;
 
+      boot.kernelModules = [ "ntsync" ];
+
       programs.steam = {
         enable = true;
         package = pkgs.steamWithMillennium;
@@ -44,6 +46,8 @@
 
           ".config/heroic"
           "Games"
+
+          ".cache/mesa_shader_cache"
 
           ".local/share/gale"
           ".local/share/com.kesomannen.gale"
