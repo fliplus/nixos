@@ -20,11 +20,6 @@
             extraConfig = ''
               remember_last_entry: yes
             '';
-
-            extraInstallCommands = ''
-              ${lib.getExe pkgs.gnused} -i 's|^/+NixOS generations|/NixOS generations|' \
-                ${config.boot.loader.efi.efiSysMountPoint}/limine/limine.conf
-            '';
           };
 
           timeout = null;
@@ -53,5 +48,9 @@
           themePackages = [ inputs.mac-style-plymouth.packages.${pkgs.stdenv.hostPlatform.system}.default ];
         };
       };
+
+      environment.systemPackages = with pkgs; [
+        efibootmgr
+      ];
     };
 }

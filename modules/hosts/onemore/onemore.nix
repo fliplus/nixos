@@ -19,11 +19,15 @@
       }
     ];
 
-    boot.loader.limine.extraEntries = ''
-      /Windows
-        protocol: efi
-        path: uuid(8ad6f80d-4156-44f6-8104-4ffb40963ed6):/EFI/Microsoft/Boot/bootmgfw.efi
-    '';
+    boot.loader.limine = {
+      secureBoot.enable = true;
+      extraEntries = ''
+        /Windows
+          protocol: efi
+          path: uuid(8ad6f80d-4156-44f6-8104-4ffb40963ed6):/EFI/Microsoft/Boot/bootmgfw.efi
+      '';
+    };
+    preferences.persist.root.directories = [ "/var/lib/sbctl" ];
 
     environment.etc."libinput/local-overrides.quirks".text = ''
       [Never Debounce]
