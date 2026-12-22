@@ -42,6 +42,7 @@
           "Desktop"
           "dev"
           "Downloads"
+          "Games"
           "Pictures"
           "Videos"
         ];
