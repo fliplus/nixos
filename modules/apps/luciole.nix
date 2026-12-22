@@ -23,5 +23,14 @@
       xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
 
       preferences.binds."Mod+X".command = "luciole";
+
+      preferences.persist.home = {
+        directories = [
+          ".config/luciole"
+          ".local/state/luciole"
+        ];
+
+        files = [ ".config/gtk-3.0/bookmarks" ];
+      };
     };
 }
