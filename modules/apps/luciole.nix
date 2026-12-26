@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.nixosModules.core =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       inherit (config.preferences.system) user;
     in
@@ -9,6 +9,10 @@
       imports = [ inputs.luciole.nixosModules.default ];
 
       programs.luciole.enable = true;
+
+      environment.systemPackages = with pkgs; [
+        zenity
+      ];
 
       hjem.extraModules = [ inputs.luciole.hjemModules.default ];
 
@@ -28,9 +32,8 @@
         directories = [
           ".config/luciole"
           ".local/state/luciole"
+          ".config/gtk-3.0"
         ];
-
-        files = [ ".config/gtk-3.0/bookmarks" ];
       };
     };
 }
