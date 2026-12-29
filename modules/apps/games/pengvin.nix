@@ -22,6 +22,7 @@
       preferences.persist.home.directories = [
         ".config/PengVIn"
         ".local/share/PengVIn"
+        ".local/state/PengVIn"
         ".cache/PengVIn"
       ];
     };
