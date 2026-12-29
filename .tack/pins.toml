@@ -1,55 +1,50 @@
-[shorturls]
-gh = "github:{path}"
-
 [all_follow]
 nixpkgs = "nixpkgs"
-
-
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 
 [inputs.flake-parts]
-url = "gh:hercules-ci/flake-parts"
+url = "github:hercules-ci/flake-parts"
 
 [inputs.disko]
-url = "gh:nix-community/disko"
+url = "github:nix-community/disko"
 
 [inputs.impermanence]
-url = "gh:nix-community/impermanence"
+url = "github:nix-community/impermanence"
 
 [inputs.chaotic]
-url = "gh:chaotic-cx/nyx/nyxpkgs-unstable"
+url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
 
 [inputs.sops-nix]
-url = "gh:Mic92/sops-nix"
+url = "github:Mic92/sops-nix"
 
 [inputs.mac-style-plymouth]
-url = "gh:SergioRibera/s4rchiso-plymouth-theme"
+url = "github:SergioRibera/s4rchiso-plymouth-theme"
 
 [inputs.noctalia]
-url = "gh:noctalia-dev/noctalia"
+url = "github:noctalia-dev/noctalia"
 
 [inputs.umbriel]
-url = "gh:noctalia-dev/umbriel"
+url = "github:noctalia-dev/umbriel"
 
 [inputs.luciole]
-url = "gh:noctalia-dev/luciole"
+url = "github:noctalia-dev/luciole"
 
 [inputs.hjem]
-url = "gh:feel-co/hjem"
+url = "github:feel-co/hjem"
 
-[inputs.nvf]
-url = "gh:notashelf/nvf"
+[inputs.nix-wrapper-modules]
+url = "github:nix-community/nix-wrapper-modules"
 
 [inputs.zen-browser]
-url = "gh:0xc000022070/zen-browser-flake"
+url = "github:0xc000022070/zen-browser-flake"
 
 [inputs.spicetify-nix]
-url = "gh:Gerg-L/spicetify-nix"
+url = "github:Gerg-L/spicetify-nix"
 
 [inputs.bedrock-on-linux]
-url = "gh:Wyze3306/BedrockOnLinux"
+url = "github:Wyze3306/BedrockOnLinux"
 
 [inputs.pengvin]
 url = "git+https://oak.radicle.garden/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git"
